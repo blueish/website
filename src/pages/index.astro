@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site';
+---
+
+<BaseLayout>
+  <header class="intro">
+    <h1>{SITE.name}</h1>
+    <p>{SITE.intro}</p>
+    <ul class="links">
+      {SITE.links.map((link) => (
+        <li>
+          <a href={link.href} rel="me">
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </header>
+
+  <!-- Projects section goes here later. -->
+</BaseLayout>
+
+<style>
+  h1 {
+    font-size: var(--step-3);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 var(--space-m);
+  }
+
+  p {
+    color: var(--muted);
+    font-size: var(--step-1);
+    line-height: 1.5;
+    margin: 0 0 var(--space-m);
+    text-wrap: pretty;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 0.95em;
+  }
+</style>
